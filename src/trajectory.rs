@@ -43,6 +43,10 @@ pub struct Config {
     pub check_effort: bool,
     /// The trajectory starts and ends at rest: the acceleration that takes is checked at the first and the last sample too.
     pub assume_rest_at_ends: bool,
+    /// The positions of a `continuous` joint are reported between -pi and pi: the step from one sample to the next is then the shortest
+    /// way round, so 3.1 to -3.1 is a small step and not a turn backwards. Off by default: leave it off for a controller that goes the
+    /// long way between two such values. Positions outside that range (counted turns) are always taken as written.
+    pub wrap_continuous: bool,
     pub gravity: [f64; 3],
     pub allow_missing_inertial: bool,
     pub self_collision: SelfCollisionMode,
@@ -62,6 +66,7 @@ impl Default for Config {
             check_soft_limits: true,
             check_effort: false,
             assume_rest_at_ends: false,
+            wrap_continuous: false,
             gravity: dynamics::DEFAULT_GRAVITY,
             allow_missing_inertial: false,
             self_collision: SelfCollisionMode::Auto,
@@ -71,7 +76,8 @@ impl Default for Config {
     }
 }
 
-const CONFIG_FIELDS: [&str; 13] = [
+const CONFIG_FIELDS: [&str; 14] = [
+    "wrap_continuous",
     "position_tolerance",
     "velocity_tolerance",
     "acceleration_tolerance",
@@ -148,6 +154,9 @@ pub fn parse_config(raw: &Value) -> Result<Config, String> {
     }
     if let Some(v) = object.get("check_effort") {
         config.check_effort = boolean(v, "check_effort")?;
+    }
+    if let Some(v) = object.get("wrap_continuous") {
+        config.wrap_continuous = boolean(v, "wrap_continuous")?;
     }
     if let Some(v) = object.get("assume_rest_at_ends") {
         config.assume_rest_at_ends = boolean(v, "assume_rest_at_ends")?;
@@ -376,7 +385,17 @@ pub fn check(model: &Model, config: &Config, samples: &[Sample]) -> Result<Outco
         let mut v = HashMap::new();
         for &i in &moving {
             let name = &joints[i].name;
-            let rate = (eff[k + 1][name] - eff[k][name]) / dt;
+            let (from, to) = (eff[k][name], eff[k + 1][name]);
+            let mut step = to - from;
+            let wrapped = |q: f64| q.abs() <= std::f64::consts::PI + config.position_tolerance;
+            if config.wrap_continuous
+                && joints[i].joint_type == crate::urdf::JointType::Continuous
+                && wrapped(from)
+                && wrapped(to)
+            {
+                step = step.sin().atan2(step.cos());
+            }
+            let rate = step / dt;
             let slot = max_velocity.entry(name.clone()).or_insert(0.0);
             *slot = slot.max(rate.abs());
             if let Some(limit) = model.extras[i].velocity_limit {
@@ -655,6 +674,35 @@ mod tests {
         assert!(out.max_velocity["j"] > 2.0 * 0.5 - 1e-9 && out.max_velocity["j"] < 2.0);
         // switched off means incomplete, never a silent pass
         assert!(!out.complete);
+    }
+
+    #[test]
+    fn a_continuous_joint_that_passes_pi_is_a_small_step_only_when_asked() {
+        let spinning = ARM
+            .replace(r#"type="revolute""#, r#"type="continuous""#)
+            .replace(r#"lower="-1" upper="1" "#, "")
+            .replace(
+                r#"<safety_controller soft_lower_limit="-0.9" soft_upper_limit="0.9" k_position="1" k_velocity="1"/>"#,
+                "",
+            );
+        let model = parse_urdf_model(&spinning).unwrap();
+        let s = samples(&[(0.0, 3.1), (0.1, -3.1)]);
+        assert!(!check(&model, &quiet(), &s).unwrap().ok);
+        let config = Config {
+            wrap_continuous: true,
+            ..quiet()
+        };
+        let out = check(&model, &config, &s).unwrap();
+        assert!(out.ok, "{:?}", out.violations);
+        assert!(out.max_velocity["j"] < 1.0);
+        // counted turns are taken as written
+        let turns = samples(&[(0.0, 0.0), (0.1, std::f64::consts::TAU)]);
+        assert!(!check(&model, &config, &turns).unwrap().ok);
+        assert!(
+            parse_config(&serde_json::json!({"wrap_continuous": true}))
+                .unwrap()
+                .wrap_continuous
+        );
     }
 
     #[test]

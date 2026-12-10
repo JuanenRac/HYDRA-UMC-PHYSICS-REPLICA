@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+- **A position that is not a number is a limit violation:** `NaN` compared false with both limits, so it passed as inside them.
+- **A continuous joint passing pi need not look like a jump:** with `wrap_continuous` in the `trajectory` configuration (off by default) the step between two positions of a `continuous` joint reported between -pi and pi is the shortest way round, so 3.1 to -3.1 rad is no longer rejected as an enormous speed.
+
 ## [0.1.6] - Rest at the ends of a trajectory and stricter robot files
 
 - **The acceleration at the start and the stop of a trajectory can be checked:** with `assume_rest_at_ends` in the `trajectory` section (off by default) the first and the last sample are checked as leaving and reaching rest, so a step of two samples has its acceleration compared. Without it, fewer than three samples now say in a note that the acceleration was not checked.

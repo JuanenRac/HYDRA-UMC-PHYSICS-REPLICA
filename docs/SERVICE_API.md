@@ -45,6 +45,7 @@ service live here and not in the code.
     "default_acceleration_limit": null,
     "check_soft_limits": true,
     "check_effort": false,
+    "wrap_continuous": false,
     "gravity": [0, 0, -9.81],
     "allow_missing_inertial": false,
     "self_collision": "auto",

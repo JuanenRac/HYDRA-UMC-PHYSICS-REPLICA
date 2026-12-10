@@ -67,7 +67,9 @@ pub fn validate_limits(chain: &Chain, positions: &HashMap<String, f64>) -> Vec<L
             });
             continue;
         }
-        if value < lower - LIMIT_TOLERANCE || value > upper + LIMIT_TOLERANCE {
+        // a position that is not a number compares false with both limits: it is a violation, never "inside"
+        if !value.is_finite() || value < lower - LIMIT_TOLERANCE || value > upper + LIMIT_TOLERANCE
+        {
             violations.push(LimitViolation {
                 joint: joint.name.clone(),
                 value,
@@ -173,6 +175,17 @@ mod tests {
         let mut positions = HashMap::new();
         positions.insert("j1".to_string(), 0.5);
         assert!(validate_limits(&chain, &positions).is_empty());
+    }
+
+    #[test]
+    fn a_position_that_is_not_a_number_is_a_violation() {
+        let chain = Chain {
+            joints: vec![joint_with_limit("j1", -1.0, 1.0)],
+        };
+        for value in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            let positions = HashMap::from([("j1".to_string(), value)]);
+            assert_eq!(validate_limits(&chain, &positions).len(), 1, "{value}");
+        }
     }
 
     #[test]
