@@ -21,6 +21,7 @@ mod corpus;
 #[cfg(test)]
 mod display_tests;
 mod dynamics;
+mod host_guard;
 mod jacobian;
 mod kinematics;
 mod limits;

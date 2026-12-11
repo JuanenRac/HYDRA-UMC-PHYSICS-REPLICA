@@ -251,7 +251,7 @@ fn serve_answers_the_computing_routes_for_the_robot_it_was_given() {
     for _ in 0..50 {
         if let Ok(mut stream) = TcpStream::connect(("127.0.0.1", port)) {
             let body = r#"{"joints": {"shoulder": 0.0}}"#;
-            write!(stream, "POST /fk HTTP/1.1\r\nHost: x\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
+            write!(stream, "POST /fk HTTP/1.1\r\nHost: localhost\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
             let mut raw = String::new();
             stream.read_to_string(&mut raw).unwrap();
             answer = Some(raw);

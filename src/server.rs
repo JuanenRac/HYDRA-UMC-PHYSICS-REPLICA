@@ -166,7 +166,13 @@ fn error_body(status: u16, msg: Msg, detail: Option<String>, lang: Lang) -> serd
 /// Serves requests until the listener closes.
 pub fn run(server: &Server, token: &Option<String>, ctx: &Context) {
     METRICS.start();
-    for mut request in server.incoming_requests() {
+    for request in server.incoming_requests() {
+        let credential = token.is_some();
+        let Some(mut request) =
+            crate::host_guard::screen(request, &server.server_addr(), credential)
+        else {
+            continue;
+        };
         if is_metrics_request(&request) {
             // closed unless the configuration opens it (then the route does not exist)
             if !ctx.config.metrics {
