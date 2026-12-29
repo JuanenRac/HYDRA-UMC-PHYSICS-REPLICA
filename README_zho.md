@@ -127,6 +127,16 @@ flowchart LR
 
 **用两款真实机械臂测试。** 测试根据厂商公布的 Denavit-Hartenberg 参数生成 UR5e 和 Franka Emika Panda 的 URDF（不复制他们的任何文件），并把二进制程序算出的工具位置，与直接连乘 4x4 矩阵得到的 DH 链结果、厂商文档记载的零位姿位置、连杆长度决定的可达范围上限以及公布的关节限位进行比较。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="正运动学" width="100%">
+</p>
+
+<p align="center"><em>`fk` 给出示例 URDF 中每个关节的位置，`validate-limits` 报告超出范围的关节。</em></p>
+
 ## 🚀 快速开始
 
 需要稳定版 Rust 工具链（2021 版）及 `cargo`。
@@ -226,7 +236,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      入口点 + 真实的 `fk`/`fk-checked`/`validate-limits` 子命令
 ├── tests/                           cli_contract.rs 和 tree_contract.rs: 命令行错误 (关节拼写错误、重复或缺失) 以及分支与 mimic 关节的放置
 ├── docs/                            项目文档
-├── images/                          媒体与图表
+├── images/                          README 横幅和截图
 ├── tools/                           项目工具和 CI 检查
 ├── .github/                         CI 工作流和 Issue 模板
 ├── Cargo.toml                       crate 元数据

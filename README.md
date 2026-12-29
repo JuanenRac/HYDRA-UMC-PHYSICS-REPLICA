@@ -127,6 +127,16 @@ real today. `MESH`, the real `SOLVE` step (an actual MuJoCo/PhysX solver),
 
 **Tested against two real arms.** The tests build the URDF of a UR5e and of a Franka Emika Panda from the Denavit-Hartenberg parameters that the manufacturers publish (no file of theirs is copied) and compare the tool position that the binary computes with the one the DH chain gives by multiplying the 4x4 matrices directly, with the zero-pose positions the manufacturers document, with the reach bound of the links and with the published joint limits.
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="Forward kinematics" width="100%">
+</p>
+
+<p align="center"><em>`fk` gives the position of every joint of a sample URDF, and `validate-limits` reports a joint outside its range.</em></p>
+
 ## 🚀 Quick start
 
 Requires the stable Rust toolchain (edition 2021) with `cargo`.
@@ -220,7 +230,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      Entry point + real `fk`/`fk-checked`/`validate-limits` subcommands
 ├── tests/                           cli_contract.rs and tree_contract.rs: the command-line errors (misspelt, repeated or missing joints) and the placement of branches and mimic joints
 ├── docs/                            documents of the project
-├── images/                          Media and diagrams
+├── images/                          README banner and screenshots
 ├── tools/                           project tools and CI checks
 ├── .github/                         CI workflow and issue templates
 ├── Cargo.toml                       crate metadata

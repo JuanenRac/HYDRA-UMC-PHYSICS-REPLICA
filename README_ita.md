@@ -128,6 +128,16 @@ lavoro futuro.
 
 **Provato su due bracci reali.** I test costruiscono l'URDF di un UR5e e di un Franka Emika Panda dai parametri di Denavit-Hartenberg pubblicati dai produttori (nessun loro file viene copiato) e confrontano la posizione dell'utensile calcolata dal binario con quella che dà la catena DH moltiplicando direttamente le matrici 4x4, con le posizioni in posa zero documentate dai produttori, con il limite di portata dei bracci e con i limiti dei giunti pubblicati.
 
+## 🖼️ Schermate
+
+Catturate su un banco di prova con dati di esempio inventati e senza alcuna installazione reale dietro.
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="Cinematica diretta" width="100%">
+</p>
+
+<p align="center"><em>`fk` fornisce la posizione di ogni giunto di un URDF di esempio e `validate-limits` segnala un giunto fuori intervallo.</em></p>
+
 ## 🚀 Avvio rapido
 
 Richiede la toolchain Rust stabile (edizione 2021) con `cargo`.
@@ -221,7 +231,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      Entry point + sottocomandi reali `fk`/`fk-checked`/`validate-limits`
 ├── tests/                           cli_contract.rs e tree_contract.rs: gli errori della riga di comando (giunti scritti male, ripetuti o mancanti) e il posizionamento di rami e giunti mimic
 ├── docs/                            documenti del progetto
-├── images/                          Media e diagrammi
+├── images/                          Banner e schermate del README
 ├── tools/                           strumenti del progetto e controlli della CI
 ├── .github/                         workflow di CI e modelli di segnalazione
 ├── Cargo.toml                       Metadati del pacchetto, dipendenze (roxmltree), version contachilometri

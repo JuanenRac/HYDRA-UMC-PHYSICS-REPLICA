@@ -128,6 +128,16 @@ futuro.
 
 **Probado con dos brazos reales.** Las pruebas construyen el URDF de un UR5e y de un Franka Emika Panda a partir de los parámetros de Denavit-Hartenberg que publican los fabricantes (no se copia ningún fichero suyo) y comparan la posición de la herramienta que calcula el binario con la que da la cadena DH multiplicando directamente las matrices 4x4, con las posiciones en la pose cero que documentan los fabricantes, con la cota de alcance de los eslabones y con los límites de articulación publicados.
 
+## 🖼️ Capturas de pantalla
+
+Capturadas en un banco de pruebas con datos de ejemplo inventados y sin ninguna instalación real detrás.
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="Cinemática directa" width="100%">
+</p>
+
+<p align="center"><em>`fk` da la posición de cada articulación de un URDF de ejemplo y `validate-limits` señala una articulación fuera de su rango.</em></p>
+
 ## 🚀 Inicio rápido
 
 Requiere la cadena de herramientas estable de Rust (edición 2021) con `cargo`.
@@ -221,7 +231,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      Entry point + subcomandos reales `fk`/`fk-checked`/`validate-limits`
 ├── tests/                           cli_contract.rs y tree_contract.rs: los errores de la línea de órdenes (articulaciones mal escritas, repetidas o ausentes) y la colocación de ramas y articulaciones mimic
 ├── docs/                            documentos del proyecto
-├── images/                          Medios y diagramas
+├── images/                          Banner y capturas del README
 ├── tools/                           herramientas del proyecto y comprobaciones del CI
 ├── .github/                         flujo de CI y plantillas de incidencias
 ├── Cargo.toml                       Metadatos del paquete, dependencias (roxmltree), version cuentakilometros

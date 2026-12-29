@@ -128,6 +128,16 @@ elle remplace le rôle de `SOLVE` pour v0) sont réelles aujourd'hui.
 
 **Testé sur deux vrais bras.** Les tests construisent l'URDF d'un UR5e et d'un Franka Emika Panda à partir des paramètres de Denavit-Hartenberg que publient les fabricants (aucun de leurs fichiers n'est copié) et comparent la position de l'outil calculée par le binaire à celle que donne la chaîne DH en multipliant directement les matrices 4x4, aux positions en pose zéro documentées par les fabricants, à la borne de portée des segments et aux limites d'articulation publiées.
 
+## 🖼️ Captures d'écran
+
+Capturées sur un banc d'essai avec des données d'exemple fictives et sans installation réelle derrière.
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="Cinématique directe" width="100%">
+</p>
+
+<p align="center"><em>`fk` donne la position de chaque articulation d'un URDF d'exemple et `validate-limits` signale une articulation hors de sa plage.</em></p>
+
 ## 🚀 Démarrage rapide
 
 Nécessite la chaîne d'outils Rust stable (édition 2021) avec `cargo`.
@@ -221,7 +231,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      Point d'entrée + sous-commandes réelles `fk`/`fk-checked`/`validate-limits`
 ├── tests/                           cli_contract.rs et tree_contract.rs : les erreurs de la ligne de commande (articulations mal orthographiées, répétées ou manquantes) et le placement des branches et des articulations mimic
 ├── docs/                            documents du projet
-├── images/                          Médias et diagrammes
+├── images/                          Bannière et captures du README
 ├── tools/                           outils du projet et vérifications de la CI
 ├── .github/                         workflow de CI et modèles de tickets
 ├── Cargo.toml                       Métadonnées du paquet, dépendances (roxmltree), version compteur kilométrique
