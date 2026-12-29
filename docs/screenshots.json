@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "fk.png",
+      "alt": {
+        "en": "Forward kinematics",
+        "es": "Cinemática directa",
+        "fr": "Cinématique directe",
+        "it": "Cinematica diretta",
+        "de": "Vorwärtskinematik",
+        "zh": "正运动学",
+        "ja": "順運動学",
+        "pt": "Cinemática direta"
+      },
+      "caption": {
+        "en": "`fk` gives the position of every joint of a sample URDF, and `validate-limits` reports a joint outside its range.",
+        "es": "`fk` da la posición de cada articulación de un URDF de ejemplo y `validate-limits` señala una articulación fuera de su rango.",
+        "fr": "`fk` donne la position de chaque articulation d'un URDF d'exemple et `validate-limits` signale une articulation hors de sa plage.",
+        "it": "`fk` fornisce la posizione di ogni giunto di un URDF di esempio e `validate-limits` segnala un giunto fuori intervallo.",
+        "de": "`fk` liefert die Position jedes Gelenks eines Beispiel-URDF, und `validate-limits` meldet ein Gelenk außerhalb seines Bereichs.",
+        "zh": "`fk` 给出示例 URDF 中每个关节的位置，`validate-limits` 报告超出范围的关节。",
+        "ja": "`fk` はサンプル URDF の各関節の位置を返し、`validate-limits` は範囲外の関節を報告します。",
+        "pt": "`fk` dá a posição de cada junta de um URDF de exemplo e `validate-limits` assinala uma junta fora do seu intervalo."
+      }
+    }
+  ]
+}

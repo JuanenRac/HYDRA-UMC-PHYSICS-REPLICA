@@ -128,6 +128,16 @@ bleiben zukünftige Arbeit.
 
 **An zwei echten Armen getestet.** Die Tests erzeugen das URDF eines UR5e und eines Franka Emika Panda aus den Denavit-Hartenberg-Parametern, die die Hersteller veröffentlichen (keine ihrer Dateien wird kopiert), und vergleichen die vom Binary berechnete Werkzeugposition mit der, die die DH-Kette durch direkte Multiplikation der 4x4-Matrizen liefert, mit den von den Herstellern dokumentierten Positionen in der Nullpose, mit der Reichweitenschranke der Glieder und mit den veröffentlichten Gelenkgrenzen.
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="Vorwärtskinematik" width="100%">
+</p>
+
+<p align="center"><em>`fk` liefert die Position jedes Gelenks eines Beispiel-URDF, und `validate-limits` meldet ein Gelenk außerhalb seines Bereichs.</em></p>
+
 ## 🚀 Schnellstart
 
 Benötigt die stabile Rust-Toolchain (Edition 2021) mit `cargo`.
@@ -221,7 +231,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      Einstiegspunkt + echte `fk`/`fk-checked`/`validate-limits`-Subbefehle
 ├── tests/                           cli_contract.rs und tree_contract.rs: die Kommandozeilenfehler (falsch geschriebene, doppelte oder fehlende Gelenke) und die Platzierung von Zweigen und Mimic-Gelenken
 ├── docs/                            Dokumente des Projekts
-├── images/                          Medien und Diagramme
+├── images/                          README-Banner und Screenshots
 ├── tools/                           Projektwerkzeuge und CI-Prüfungen
 ├── .github/                         CI-Workflow und Issue-Vorlagen
 ├── Cargo.toml                       Crate-Metadaten

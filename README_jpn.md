@@ -128,6 +128,16 @@ flowchart LR
 
 **2 種類の実機アームでテスト。** テストは、メーカーが公開している Denavit-Hartenberg パラメーターから UR5e と Franka Emika Panda の URDF を生成し（メーカーのファイルはコピーしません）、バイナリが計算するツール位置を、DH チェーンの 4x4 行列を直接掛け合わせた結果、メーカーが文書化したゼロ姿勢の位置、リンク長による到達範囲の上限、公開されている関節制限と比較します。
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="順運動学" width="100%">
+</p>
+
+<p align="center"><em>`fk` はサンプル URDF の各関節の位置を返し、`validate-limits` は範囲外の関節を報告します。</em></p>
+
 ## 🚀 クイックスタート
 
 安定版の Rust ツールチェーン（エディション 2021）と `cargo` が必要です。
@@ -228,7 +238,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      エントリポイント + 実際の `fk`/`fk-checked`/`validate-limits` サブコマンド
 ├── tests/                           cli_contract.rs と tree_contract.rs: コマンドラインのエラー (綴り違い・重複・欠落した関節) と、枝および mimic 関節の配置
 ├── docs/                            プロジェクトの文書
-├── images/                          メディアと図表
+├── images/                          README のバナーとスクリーンショット
 ├── tools/                           プロジェクトのツールと CI の検査
 ├── .github/                         CI ワークフローと Issue テンプレート
 ├── Cargo.toml                       クレートのメタデータ

@@ -124,6 +124,16 @@ O `URDF` (leitura) e um passo de cinemática real e autónomo (`fk`/`validate-li
 
 **Testado com dois braços reais.** Os testes constroem o URDF de um UR5e e de um Franka Emika Panda a partir dos parâmetros de Denavit-Hartenberg que os fabricantes publicam (nenhum ficheiro seu é copiado) e comparam a posição da ferramenta calculada pelo binário com a que a cadeia DH dá multiplicando diretamente as matrizes 4x4, com as posições na pose zero que os fabricantes documentam, com o limite de alcance dos elos e com os limites de articulação publicados.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/fk.png" alt="Cinemática direta" width="100%">
+</p>
+
+<p align="center"><em>`fk` dá a posição de cada junta de um URDF de exemplo e `validate-limits` assinala uma junta fora do seu intervalo.</em></p>
+
 ## 🚀 Início rápido
 
 Requer a cadeia de ferramentas Rust estável (edição 2021) com `cargo`.
@@ -217,7 +227,7 @@ HYDRA-UMC-PHYSICS-REPLICA/
 │   └── main.rs                      Ponto de entrada + subcomandos reais `fk`/`fk-checked`/`validate-limits`
 ├── tests/                           cli_contract.rs e tree_contract.rs: os erros da linha de comandos (articulações mal escritas, repetidas ou em falta) e a colocação de ramos e articulações mimic
 ├── docs/                            documentos do projeto
-├── images/                          Multimédia e diagramas
+├── images/                          Banner e capturas do README
 ├── tools/                           ferramentas do projeto e verificações da CI
 ├── .github/                         fluxo de CI e modelos de problemas
 ├── Cargo.toml                       metadados do crate
